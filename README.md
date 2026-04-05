@@ -1,17 +1,136 @@
-# riverpod_test
+# 📱 Pokemon App (Flutter + Riverpod + Clean Architecture)
 
-A new Flutter project.
+Aplicação Flutter simples construída com foco em **gerenciamento de estado utilizando Riverpod** e organização em **Clean Architecture**.
 
-## Getting Started
+O objetivo principal deste projeto não é apenas exibir dados, mas demonstrar uma **estrutura escalável, desacoplada e previsível**, mesmo em um cenário pequeno.
 
-This project is a starting point for a Flutter application.
+---
 
-A few resources to get you started if this is your first Flutter project:
+## 🚀 Funcionalidades
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+* Listagem de Pokémons consumindo a API pública
+* Navegação para tela de detalhe
+* Exibição de nome e imagem do Pokémon
+* Tratamento de estados assíncronos (loading, erro, sucesso)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
+
+## 🧠 Arquitetura
+
+O projeto foi estruturado seguindo princípios de **Clean Architecture**, com separação clara de responsabilidades:
+
+* **Presentation**
+
+  * UI (pages/widgets)
+  * Providers (Riverpod)
+
+* **Domain**
+
+  * Entities
+  * Repositories (contratos)
+  * Usecases
+
+* **Data**
+
+  * Models (representação da API)
+  * Datasources (acesso externo)
+  * Repository implementations
+
+* **Core**
+
+  * Configuração de rede (Dio)
+  * Utilitários e erros
+
+Essa abordagem garante:
+
+* Baixo acoplamento
+* Facilidade de manutenção
+* Possibilidade de substituição de implementações (ex: API → mock)
+
+---
+
+## 🔁 Gerenciamento de Estado
+
+Utilizamos Riverpod para:
+
+* Injeção de dependências
+* Controle de estado reativo
+* Separação entre lógica e UI
+
+Exemplo de fluxo:
+
+UI → Provider → Usecase → Repository → DataSource → API
+
+---
+
+## 🌐 API
+
+Os dados são consumidos da PokeAPI:
+
+* Endpoint: `https://pokeapi.co/api/v2/pokemon`
+* Detalhes via URL individual retornada na listagem
+
+---
+
+## 🛠️ Tecnologias
+
+* Flutter
+* Dart
+* Riverpod
+* Dio
+
+---
+
+## 📦 Estrutura de Pastas
+
+```
+lib/
+ ├── core/
+ ├── features/
+ │    └── pokemon/
+ │         ├── data/
+ │         ├── domain/
+ │         └── presentation/
+```
+
+---
+
+## ▶️ Como rodar o projeto
+
+```bash
+flutter pub get
+flutter run
+```
+
+---
+
+## 🎯 Objetivo do Projeto
+
+Este projeto foi desenvolvido com foco em:
+
+* Aprender e aplicar Riverpod de forma estruturada
+* Entender na prática o fluxo de dados em uma arquitetura limpa
+* Evitar acoplamento entre UI e camada de dados
+
+---
+
+## ⚠️ Observações
+
+* Algumas decisões foram mantidas simples intencionalmente (ex: ausência de cache e paginação)
+* A arquitetura pode parecer mais verbosa para um app pequeno, mas foi adotada para fins de aprendizado e escalabilidade
+
+---
+
+## 📌 Próximos passos (possíveis melhorias)
+
+* Paginação da lista
+* Cache local
+* Tratamento de erros estruturado
+* Modelagem completa do detalhe do Pokémon
+* Testes unitários
+
+---
+
+## 👨‍💻 Autor
+
+Desenvolvido como estudo de arquitetura e gerenciamento de estado em Flutter.
